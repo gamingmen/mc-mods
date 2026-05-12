@@ -1,0 +1,29 @@
+[
+  
+
+  {
+    "function": "minecraft:set_attributes",
+    "modifiers": []
+  },
+
+  {
+    "function": "minecraft:set_attributes",
+    "modifiers": [
+      {
+        "attribute": "minecraft:attack_damage",
+        "amount": 7.5,
+        "operation": "add_value",
+        "id": "base_attack_damage",
+        "slot": "mainhand"
+      }
+    ,
+      {
+        "attribute": "minecraft:attack_speed",
+        "amount": -3.2,
+        "operation": "add_value",
+        "id": "base_attack_speed",
+        "slot": "mainhand"
+      }
+    ]
+  }
+]

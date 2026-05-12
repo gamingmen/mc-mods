@@ -1,0 +1,46 @@
+{
+
+  "condition": "minecraft:any_of",
+    "terms": [
+      {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "equipment": {
+        "mainhand": {
+        "predicates": {
+          "minecraft:enchantments": [
+            {
+              "enchantments": "minecraft:lure",
+              "levels": 2
+            }
+          ]
+        }
+      }
+      }
+    }
+  },
+  {
+    "condition": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "equipment": {
+        "mainhand": {
+        "predicates": {
+          "minecraft:enchantments": [
+            {
+              "enchantments": "minecraft:luck_of_the_sea",
+              "levels": 2
+            }
+          ]
+        }
+      }
+      }
+    }
+  }
+
+
+
+
+] 
+}

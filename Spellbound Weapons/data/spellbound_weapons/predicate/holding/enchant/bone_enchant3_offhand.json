@@ -1,0 +1,13 @@
+{
+  "condition": "minecraft:any_of",
+  "terms": [
+    {
+      "condition": "minecraft:reference",
+      "name": "spellbound_weapons:holding/enchant/lure3_offhand"
+    },
+    {
+      "condition": "minecraft:reference",
+      "name": "spellbound_weapons:holding/enchant/luck_of_the_sea3_offhand"
+    }
+  ]
+}

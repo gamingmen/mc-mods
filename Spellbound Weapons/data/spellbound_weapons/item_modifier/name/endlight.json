@@ -1,0 +1,15 @@
+
+
+
+
+
+[
+    {
+      "function": "minecraft:set_name",
+      "entity": "this",
+      "name": {"translate":"Endlight Bow","color":"yellow","italic":false}
+      
+    }
+]
+
+  

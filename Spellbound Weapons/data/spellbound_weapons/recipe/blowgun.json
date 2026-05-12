@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " #",
+    " g"
+  ],
+  "key": {
+    "#": "minecraft:bamboo_block",
+    "g": "minecraft:bone"
+    
+  },
+  "result": {
+    "id": "minecraft:bow",
+    "components": {
+
+                  "custom_model_data": {"floats":[47032]},
+                  "max_damage": 60,
+
+                  "custom_data": {
+                    "SpellboundItem": 1,
+                    "SpellboundBlowgun": 1
+                  },
+                
+                
+ "item_name": {"translate":"Blowgun","color":"#b4d9ab","italic":false},
+
+                  "lore": [ [ {"translate":"Grindstone Repair: ","color":"gray","italic": false}],[{"translate":"  ","color":"gray","italic": false},{"color":"blue","italic": false,"translate":"item.minecraft.bow"}],{"translate":"Spellbound Weapons","color":"#676e75","italic": true}]
+                  
+
+                 
+                }
+  }
+}
