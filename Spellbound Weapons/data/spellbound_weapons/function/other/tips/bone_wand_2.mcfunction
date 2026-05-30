@@ -1,1 +1,0 @@
-execute if score spellbound_tips spellbound_settings matches 1 run title @s[tag=!1_splatus_actionbar_disabled] actionbar [{"translate":"Hold "},{"keybind":"key.sneak","color":"yellow"},{"translate":" and then press "},{"keybind":"key.use"},{"translate":" to place a Bone Wall"}]

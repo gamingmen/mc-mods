@@ -1,1 +1,0 @@
-give @s chest[minecraft:container_loot={loot_table:"minecraft:chests/bastion_other"}]
