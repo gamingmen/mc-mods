@@ -8,10 +8,10 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.Text;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Formatting;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.ChatFormatting;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,34 +38,34 @@ public class ChestProtection implements ModInitializer {
 
         if (book.chestStatus == CheckChest.status.LOCK) {
           if (!Objects.equals(book.author, player.getName().getString())) {
-            player.sendMessage(
-                Text.translatable("Chest is locked by %s!".formatted(book.author)).formatted(Formatting.RED), true);
-            return ActionResult.FAIL;
+            ((ServerPlayer) player).sendSystemMessage(
+                Component.translatable("Chest is locked by %s!".formatted(book.author)).withStyle(ChatFormatting.RED), true);
+            return InteractionResult.FAIL;
           }
         } else if (book.chestStatus == CheckChest.status.SELL) {
 
           SHOPS.add(book);
 
-          SimpleGui gui = new TradeScreen((ServerPlayerEntity) player, book);
+          SimpleGui gui = new TradeScreen((ServerPlayer) player, book);
           gui.open();
 
-          return ActionResult.FAIL;
+          return InteractionResult.FAIL;
 
         } else if (book.chestStatus == CheckChest.status.ERROR) {
 
           if (Objects.equals(book.author, player.getName().getString())) {
-            SimpleGui gui = new SetupScreen((ServerPlayerEntity) player, book);
+            SimpleGui gui = new SetupScreen((ServerPlayer) player, book);
             gui.open();
           } else {
-            player.sendMessage(Text.translatable("Shop is in an error state. Contact %s!".formatted(book.author))
-                .formatted(Formatting.RED), true);
+            ((ServerPlayer) player).sendSystemMessage(Component.translatable("Shop is in an error state. Contact %s!".formatted(book.author))
+                .withStyle(ChatFormatting.RED), true);
           }
 
-          return ActionResult.FAIL;
+          return InteractionResult.FAIL;
         }
 
       }
-      return ActionResult.PASS;
+      return InteractionResult.PASS;
     });
 
     // CHECK FOR BLOCK BREAK
@@ -77,8 +77,8 @@ public class ChestProtection implements ModInitializer {
 
         if (book.chestStatus != CheckChest.status.CLEAR) {
           if (!Objects.equals(book.author, player.getName().getString())) {
-            player.sendMessage(
-                Text.translatable("Chest is locked by %s!".formatted(book.author)).formatted(Formatting.RED), true);
+            ((ServerPlayer) player).sendSystemMessage(
+                Component.translatable("Chest is locked by %s!".formatted(book.author)).withStyle(ChatFormatting.RED), true);
             return false;
           }
         }

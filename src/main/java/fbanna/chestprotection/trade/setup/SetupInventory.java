@@ -1,40 +1,25 @@
 package fbanna.chestprotection.trade.setup;
 
-import com.google.gson.JsonElement;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.JsonOps;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.gui.SimpleGui;
-import fbanna.chestprotection.ChestProtection;
 import fbanna.chestprotection.check.CheckChest;
-import fbanna.chestprotection.trade.TradeInventory;
-import net.minecraft.component.ComponentType;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ContainerComponent;
-import net.minecraft.component.type.ContainerLootComponent;
-import net.minecraft.component.type.FoodComponents;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.SimpleInventory;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.Text;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-import java.awt.*;
-import java.util.*;
-import java.util.function.Predicate;
+import java.util.Objects;
 
-public class SetupInventory extends SimpleInventory {
+public class SetupInventory extends SimpleContainer {
 
-    PlayerEntity player;
+    Player player;
     CheckChest trade;
     SimpleGui screen;
 
-    public SetupInventory(ServerPlayerEntity player, CheckChest trade, SimpleGui screen){
+    public SetupInventory(ServerPlayer player, CheckChest trade, SimpleGui screen){
         super(2);
         this.player = player;
         this.trade = trade;
@@ -42,30 +27,27 @@ public class SetupInventory extends SimpleInventory {
     }
 
     @Override
-    public void setStack(int slot, ItemStack stack) {
-        super.setStack(slot, stack);
+    public void setItem(int slot, ItemStack stack) {
+        super.setItem(slot, stack);
 
         if(stack.isEmpty()){
             for(int i = (slot*27); i<(slot*27+17); i++) {
                 screen.setSlot(i, ItemStack.EMPTY);
             }
         } else {
-
             int pos = slot * 27;
 
             {
                 GuiElementBuilder component = new GuiElementBuilder()
                         .setItem(Items.GREEN_WOOL)
-                        .setName(Text.of("Item"));
+                        .setName(Component.literal("Item"));
 
                 component.setCallback((index, clickType, action, gui) -> {
-
-                    if(Objects.requireNonNull(gui.getSlot(index)).getItemStack().getItem().equals(Items.GREEN_WOOL)) {
+                    if(Objects.requireNonNull(gui.getGuiElement(index)).getItemStack().getItem().equals(Items.GREEN_WOOL)) {
                         gui.setSlot(index, component.setItem(Items.RED_WOOL));
                     } else {
                         gui.setSlot(index, component.setItem(Items.GREEN_WOOL));
                     }
-
                 });
 
                 screen.setSlot(pos, component);
@@ -73,26 +55,17 @@ public class SetupInventory extends SimpleInventory {
 
             pos++;
 
-
-            for (ComponentType<?> type: stack.getComponents().getTypes()) {
-                //ChestProtection.LOGGER.info(type.toString(), pos);
-
+            for (DataComponentType<?> type: stack.getComponents().keySet()) {
                 GuiElementBuilder component = new GuiElementBuilder()
                         .setItem(Items.GREEN_WOOL)
-                        .setName(Text.of(type.toString()));
+                        .setName(Component.literal(type.toString()));
 
                 component.setCallback((index, clickType, action, gui) -> {
-
-                    if(Objects.requireNonNull(gui.getSlot(index)).getItemStack().getItem().equals(Items.GREEN_WOOL)) {
+                    if(Objects.requireNonNull(gui.getGuiElement(index)).getItemStack().getItem().equals(Items.GREEN_WOOL)) {
                         gui.setSlot(index, component.setItem(Items.RED_WOOL));
                     } else {
                         gui.setSlot(index, component.setItem(Items.GREEN_WOOL));
                     }
-
-
-
-                    //ChestProtection.LOGGER.info(gui.getSlot(index).getItemStack() + type.toString());
-
                 });
 
                 screen.setSlot(pos, component);
@@ -106,36 +79,19 @@ public class SetupInventory extends SimpleInventory {
         ItemStack[] stacks = new ItemStack[2];
 
         for (int slot = 0; slot < 2; slot++) {
-
-
-            //ChestProtection.LOGGER.info(String.valueOf(slot));
-            ItemStack stack = this.getStack(slot).copy();
+            ItemStack stack = this.getItem(slot).copy();
 
             if(!stack.isEmpty()){
                 int pos = slot * 27;
 
-                //ChestProtection.LOGGER.info(pos +", "+ screen.getSlot(pos).getItemStack());
-
-                if(Objects.requireNonNull(screen.getSlot(pos)).getItemStack().getItem().equals(Items.RED_WOOL)){
-
+                if(Objects.requireNonNull(screen.getGuiElement(pos)).getItemStack().getItem().equals(Items.RED_WOOL)){
                     isItem[slot] = false;
-
-                    /*for(ComponentType<?> type: stack.getComponents().getTypes()){
-                        stack.remove(type);
-                    }*/
-
                 }
 
                 pos++;
 
-
-                for (ComponentType<?> type: this.getStack(slot).getComponents().getTypes()) {
-
-                /*if(type.equals(DataComponentTypes.CONTAINER)) {
-
-                }*/
-
-                    if(Objects.requireNonNull(screen.getSlot(pos)).getItemStack().getItem().equals(Items.RED_WOOL)) {
+                for (DataComponentType<?> type: this.getItem(slot).getComponents().keySet()) {
+                    if(Objects.requireNonNull(screen.getGuiElement(pos)).getItemStack().getItem().equals(Items.RED_WOOL)) {
                         stack.remove(type);
                     }
                     pos++;
@@ -145,37 +101,13 @@ public class SetupInventory extends SimpleInventory {
             }
         }
 
-        /*
-
-        ItemStack[] stacks = {
-                this.getStack(0),
-                this.getStack(1)
-        };*/
-
-
-        //ChestProtection.LOGGER.info(Arrays.toString(stacks) + stacks[0].getCount());
-        this.trade.saveTrade(isItem,stacks);
+        this.trade.saveTrade(isItem, stacks);
 
         for (int slot = 0; slot < 2; slot++) {
-            ItemStack stack = this.getStack(slot);
+            ItemStack stack = this.getItem(slot);
             if(stack != null){
-                this.player.dropItem(stack, false);
+                this.player.drop(stack, false);
             }
         }
-        /*
-        ItemStack stack;
-        for(int i = 0; i < this.size(); i++){
-            stack = this.getStack(i);
-            if (!stack.isEmpty()){
-
-                boolean wasAdded = this.player.getInventory().insertStack(stack);
-
-                if (!wasAdded) {
-
-                    this.player.dropItem(stack, false);
-
-                }
-            }
-        }*/
     }
 }

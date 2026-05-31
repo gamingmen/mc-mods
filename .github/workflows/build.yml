@@ -65,17 +65,3 @@ jobs:
           artifacts: "artifacts/*.jar"
           prerelease: false
           body: "pre release, do not use"
-
-      - name: Modrinth
-        uses: Kir-Antipov/mc-publish@v3.3.0
-        with:
-          # Only include this section if you wish to publish
-          # your assets on Modrinth.
-          #tag: ${{ github.ref_name }}
-
-          modrinth-id: fEwhuw0Y
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          loaders: fabric
-          version-type: release
-          files: |
-            artifacts/!(*-@(dev|sources|javadoc)).jar

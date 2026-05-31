@@ -1,9 +1,9 @@
 package fbanna.chestprotection.mixin;
 
 import fbanna.chestprotection.check.CheckChest;
-import net.minecraft.block.ChestBlock;
-import net.minecraft.block.enums.ChestType;
-import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -13,11 +13,10 @@ import java.util.Objects;
 @Mixin(ChestBlock.class)
 public class MixinNeighbourChest {
 
-    @ModifyVariable(method = "getPlacementState", at = @At(value = "STORE", ordinal = 2))
-    private ChestType doubleChest(ChestType chestType, ItemPlacementContext ctx){
+    @ModifyVariable(method = "getStateForPlacement", at = @At(value = "STORE", ordinal = 2))
+    private ChestType doubleChest(ChestType chestType, BlockPlaceContext ctx){
 
-
-        CheckChest book = new CheckChest(ctx.getBlockPos().offset(ctx.getHorizontalPlayerFacing().getOpposite().rotateYCounterclockwise(),1), ctx.getWorld());
+        CheckChest book = new CheckChest(ctx.getClickedPos().relative(ctx.getHorizontalDirection().getOpposite().getCounterClockWise(), 1), ctx.getLevel());
 
         if(book.chestStatus != CheckChest.status.CLEAR ){
 
@@ -30,9 +29,5 @@ public class MixinNeighbourChest {
         } else {
             return chestType;
         }
-
-
-
     }
-
 }

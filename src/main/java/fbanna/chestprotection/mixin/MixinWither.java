@@ -3,27 +3,23 @@ package fbanna.chestprotection.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import fbanna.chestprotection.check.CheckChest;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.boss.WitherEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(WitherEntity.class)
+@Mixin(WitherBoss.class)
 public abstract class MixinWither {
 
-    @ModifyExpressionValue(method = "mobTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/boss/WitherEntity;canDestroy(Lnet/minecraft/block/BlockState;)Z"))
-
+    @ModifyExpressionValue(method = "customServerAiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/boss/wither/WitherBoss;canDestroy(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean canDestroy(boolean original, @Local BlockPos blockPos) {
 
-
-
-        World world = ((Entity) (Object) this).getEntityWorld();
+        Level world = ((Entity) (Object) this).level();
 
         CheckChest book = new CheckChest(blockPos, world);
 
         return original && (book.chestStatus == CheckChest.status.CLEAR);
-
     }
 }

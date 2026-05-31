@@ -1,11 +1,9 @@
 package fbanna.chestprotection.trade;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
-import java.util.Spliterator;
-import java.util.function.Consumer;
 
 public class TradeItemList implements Iterable<TradeItem>{
 
@@ -19,7 +17,6 @@ public class TradeItemList implements Iterable<TradeItem>{
 
         this.tradeItems[0] = items[0];
         this.tradeItems[1] = items[1];
-
     }
 
     public TradeItem get(int i) {
@@ -52,9 +49,7 @@ public class TradeItemList implements Iterable<TradeItem>{
 
     @Override
     public @NotNull Iterator<TradeItem> iterator() {
-
-        Iterator<TradeItem> it = new Iterator<TradeItem>() {
-
+        return new Iterator<TradeItem>() {
             private int currentIndex = 0;
 
             @Override
@@ -72,7 +67,5 @@ public class TradeItemList implements Iterable<TradeItem>{
                 throw new UnsupportedOperationException();
             }
         };
-        return it;
     }
-
 }

@@ -2,8 +2,8 @@ package fbanna.chestprotection.trade;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 public class TradeItem {
 
@@ -18,7 +18,6 @@ public class TradeItem {
     public TradeItem(boolean isItem, ItemStack stack){
         this.isItem = isItem;
         this.stack = stack;
-
     }
 
     public TradeItem copy(){
@@ -26,7 +25,7 @@ public class TradeItem {
     }
 
     public void setItem(Item item){
-        this.stack = this.stack.withItem(item);
+        this.stack = this.stack.transmuteCopy(item);
     }
 
     public boolean getIsItem() {
