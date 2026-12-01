@@ -1,0 +1,14 @@
+# Downloaded/generated server files
+fabric-server-launch.jar
+libraries/
+versions/
+logs/
+world/
+crash-reports/
+cache/
+.fabric/
+*.log
+usercache.json
+whitelist.json
+ops.json
+banned-*.json
