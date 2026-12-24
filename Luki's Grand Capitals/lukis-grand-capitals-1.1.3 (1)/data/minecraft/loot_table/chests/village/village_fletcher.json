@@ -39,29 +39,27 @@
           "type": "minecraft:item",
           "name": "minecraft:bow",
           "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "min": 60,
-                "max": 200
-              }
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 60,
+              "max": 200
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:crossbow",
           "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "min": 60,
-                "max": 200
-              }
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:uniform",
+              "min": 60,
+              "max": 200
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
