@@ -31,7 +31,7 @@ import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon
 import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon.ZombieRotProcessor;
 import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon.ZombieTombstoneSpawnerProcessor;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.StructureProcessorType;
 
 @AutoRegister(BetterDungeonsCommon.MOD_ID)
 public class StructureProcessorTypeModule {

@@ -33,9 +33,7 @@
     {
       "rules": [
         {
-          "output_state": {
-            "Name": "minecraft:mossy_stone_bricks"
-          },
+          "output_state": "minecraft:mossy_stone_bricks",
           "input_predicate": {
             "block": "minecraft:stone_bricks",
             "probability": 0.20,
@@ -46,9 +44,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:cracked_stone_bricks"
-          },
+          "output_state": "minecraft:cracked_stone_bricks",
           "input_predicate": {
             "block": "minecraft:stone_bricks",
             "probability": 0.30,
@@ -59,9 +55,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:cave_air"
-          },
+          "output_state": "minecraft:cave_air",
           "input_predicate": {
             "block": "minecraft:air",
             "predicate_type": "minecraft:block_match"
@@ -71,9 +65,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:cobblestone"
-          },
+          "output_state": "minecraft:cobblestone",
           "input_predicate": {
             "block": "minecraft:mossy_cobblestone",
             "probability": 0.3,
@@ -84,9 +76,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:coarse_dirt"
-          },
+          "output_state": "minecraft:coarse_dirt",
           "input_predicate": {
             "block": "minecraft:mossy_cobblestone",
             "probability": 0.5,
@@ -97,9 +87,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:mossy_cobblestone"
-          },
+          "output_state": "minecraft:mossy_cobblestone",
           "input_predicate": {
             "block": "minecraft:cobblestone",
             "probability": 0.2,

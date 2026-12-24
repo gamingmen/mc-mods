@@ -2,12 +2,12 @@ package com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeo
 
 import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.betterdungeons.BetterDungeonsCommon;
-import com.yungnickyoung.minecraft.betterdungeons.module.StructureProcessorTypeModule;
 import com.yungnickyoung.minecraft.yungsapi.api.world.randomize.BlockStateRandomizer;
 import com.yungnickyoung.minecraft.yungsapi.world.structure.processor.ISafeWorldModifier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -30,7 +29,7 @@ import java.util.Optional;
  */
 
 
-public class ZombieMainStairsProcessor extends StructureProcessor implements ISafeWorldModifier {
+public class ZombieMainStairsProcessor implements StructureProcessor, ISafeWorldModifier {
     public static final ZombieMainStairsProcessor INSTANCE = new ZombieMainStairsProcessor();
     public static final MapCodec<ZombieMainStairsProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
@@ -49,7 +48,7 @@ public class ZombieMainStairsProcessor extends StructureProcessor implements ISa
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader levelReader,
                                                              BlockPos jigsawPiecePos,
                                                              BlockPos jigsawPieceBottomCenterPos,
-                                                             StructureTemplate.StructureBlockInfo blockInfoLocal,
+                                                             BlockPos templateRelativePos,
                                                              StructureTemplate.StructureBlockInfo blockInfoGlobal,
                                                              StructurePlaceSettings structurePlacementData) {
         if (blockInfoGlobal.state().getBlock() == Blocks.WARPED_STAIRS) { // Warped stairs are the marker for the main staircase
@@ -65,7 +64,7 @@ public class ZombieMainStairsProcessor extends StructureProcessor implements ISa
 
             // Get the surface height at the end of the staircase
             temp.move(facing, maxLength);
-            int surfaceHeight = levelReader.getHeight(Heightmap.Types.WORLD_SURFACE_WG, temp.getX(), temp.getZ());
+            int surfaceHeight = getSurfaceHeight(levelReader, temp);
 
             // Don't spawn staircase if we won't penetrate the surface
             if (surfaceHeight >= maxSurfacePos.getY() || surfaceHeight <= blockInfoGlobal.pos().getY()) {
@@ -76,14 +75,14 @@ public class ZombieMainStairsProcessor extends StructureProcessor implements ISa
             // Begin spawning staircase
             RandomSource random = structurePlacementData.getRandom(blockInfoGlobal.pos());
 
-            BlockPos.MutableBlockPos leftPos = new BlockPos(blockInfoGlobal.pos().relative(facing.getCounterClockWise())).mutable();
-            BlockPos.MutableBlockPos middlePos = new BlockPos(blockInfoGlobal.pos()).mutable();
-            BlockPos.MutableBlockPos rightPos = new BlockPos(blockInfoGlobal.pos().relative(facing.getClockWise())).mutable();
+            BlockPos.MutableBlockPos leftPos = blockInfoGlobal.pos().relative(facing.getCounterClockWise()).mutable();
+            BlockPos.MutableBlockPos middlePos = blockInfoGlobal.pos().mutable();
+            BlockPos.MutableBlockPos rightPos = blockInfoGlobal.pos().relative(facing.getClockWise()).mutable();
             BlockState tempBlock;
             Optional<BlockState> tempOptional;
 
             for (int i = 0; i < maxLength; i++) {
-                int middleSurfaceHeight = levelReader.getHeight(Heightmap.Types.WORLD_SURFACE_WG, middlePos.getX(), middlePos.getZ());
+                int middleSurfaceHeight = getSurfaceHeight(levelReader, middlePos);
 
                 // Stop if we've broken the surface
                 if (middleSurfaceHeight < middlePos.getY()) {
@@ -297,8 +296,26 @@ public class ZombieMainStairsProcessor extends StructureProcessor implements ISa
         return blockInfoGlobal;
     }
 
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorTypeModule.ZOMBIE_MAIN_STAIRS_PROCESSOR;
+    @Override
+    public MapCodec<ZombieMainStairsProcessor> codec() {
+        return CODEC;
+    }
+
+    /** The staircase reaches beyond the chunk holding its marker, so the marker must be processed for every chunk of the piece. */
+    @Override
+    public boolean evaluatesEntirePieceState() {
+        return true;
+    }
+
+    /**
+     * WorldGenRegion#getHeight logs an error for chunks beyond the write radius, which the end of the staircase can reach.
+     * Read the chunk directly instead; this is what WorldGenRegion#getHeight itself does.
+     */
+    private static int getSurfaceHeight(LevelReader levelReader, BlockPos pos) {
+        if (levelReader instanceof WorldGenRegion) {
+            return levelReader.getChunk(pos).getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX() & 15, pos.getZ() & 15) + 1;
+        }
+        return levelReader.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ());
     }
 
     private void setBlockStateSafeWithPlacement(LevelReader levelReader, BlockState blockState, BlockPos pos, Mirror mirror, Rotation rotation) {
