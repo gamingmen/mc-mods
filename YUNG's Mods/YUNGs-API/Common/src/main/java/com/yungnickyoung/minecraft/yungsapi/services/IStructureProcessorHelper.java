@@ -1,9 +1,9 @@
 package com.yungnickyoung.minecraft.yungsapi.services;
 
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.StructureProcessorType;
 import com.yungnickyoung.minecraft.yungsapi.api.world.structure.processor.StructureEntityProcessorBuilder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.storage.ValueInput;
 
 import java.util.Optional;

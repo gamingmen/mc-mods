@@ -1,15 +1,11 @@
 package com.yungnickyoung.minecraft.yungsapi.autoregister;
 
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.*;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.network.syncher.EntityDataSerializer;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 
 public class AutoRegisterFieldRouter {
     public static void queueField(AutoRegisterField registerData) {
@@ -21,7 +17,7 @@ public class AutoRegisterFieldRouter {
             AutoRegistrationManager.STRUCTURE_PIECE_TYPES.add(registerData);
         } else if (registerData.object() instanceof StructurePlacementType<?>) {
             AutoRegistrationManager.STRUCTURE_PLACEMENT_TYPES.add(registerData);
-        } else if (registerData.object() instanceof Feature<?>) {
+        } else if (registerData.object() instanceof FeatureType<?>) {
             AutoRegistrationManager.FEATURES.add(registerData);
         } else if (registerData.object() instanceof PlacementModifierType<?>) {
             AutoRegistrationManager.PLACEMENT_MODIFIER_TYPES.add(registerData);

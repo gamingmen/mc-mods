@@ -27,7 +27,7 @@ import java.util.Optional;
  */
 @Mixin(ServerLevel.class)
 public class ServerLevelMixin {
-    @Inject(method = "findNearestMapStructure", at = @At("HEAD"))
+    @Inject(method = "findNearestMapStructure(Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/BlockPos;IZ)Lnet/minecraft/core/BlockPos;", at = @At("HEAD"))
     private void yungsapi$replaceStructure(final TagKey<Structure> structureTag,
             final BlockPos origin,
             final int maxSearchRadius,
@@ -39,7 +39,7 @@ public class ServerLevelMixin {
 
     // because the holderset this method uses is explicitly a tag-based one, we can't use it for our replacement, so
     // we have to put the replacement in another variable and replace usages
-    @WrapOperation(method = "findNearestMapStructure", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;get(Lnet/minecraft/tags/TagKey;)Ljava/util/Optional;"))
+    @WrapOperation(method = "findNearestMapStructure(Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/BlockPos;IZ)Lnet/minecraft/core/BlockPos;", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;get(Lnet/minecraft/tags/TagKey;)Ljava/util/Optional;"))
     private Optional<HolderSet.Named<Structure>> yungsapi$replaceHolderSetForStructure(
             final Registry<Structure> instance,
             final TagKey<Structure> tagKey,
@@ -58,7 +58,7 @@ public class ServerLevelMixin {
         }
     }
 
-    @WrapOperation(method = "findNearestMapStructure", at = @At(value = "INVOKE", target = "Ljava/util/Optional;isEmpty()Z"))
+    @WrapOperation(method = "findNearestMapStructure(Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/BlockPos;IZ)Lnet/minecraft/core/BlockPos;", at = @At(value = "INVOKE", target = "Ljava/util/Optional;isEmpty()Z"))
     private boolean yungsapi$checkIfReplacementIsEmpty(
             final Optional<HolderSet.Named<Structure>> instance,
             final Operation<Boolean> original,
@@ -67,7 +67,7 @@ public class ServerLevelMixin {
     }
 
     @SuppressWarnings({"unchecked", "OptionalGetWithoutIsPresent"})
-    @WrapOperation(method = "findNearestMapStructure", at = @At(value = "INVOKE", target = "Ljava/util/Optional;get()Ljava/lang/Object;"))
+    @WrapOperation(method = "findNearestMapStructure(Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/BlockPos;IZ)Lnet/minecraft/core/BlockPos;", at = @At(value = "INVOKE", target = "Ljava/util/Optional;get()Ljava/lang/Object;"))
     private <T> T yungsapi$useReplacementSet(
             final Optional<HolderSet.Named<Structure>> instance,
             final Operation<Boolean> original,
