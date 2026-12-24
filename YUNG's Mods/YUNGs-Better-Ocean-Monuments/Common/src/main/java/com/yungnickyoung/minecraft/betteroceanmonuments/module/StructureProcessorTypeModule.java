@@ -3,7 +3,7 @@ package com.yungnickyoung.minecraft.betteroceanmonuments.module;
 import com.yungnickyoung.minecraft.betteroceanmonuments.BetterOceanMonumentsCommon;
 import com.yungnickyoung.minecraft.betteroceanmonuments.world.processor.*;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.StructureProcessorType;
 
 @AutoRegister(BetterOceanMonumentsCommon.MOD_ID)
 public class StructureProcessorTypeModule {
