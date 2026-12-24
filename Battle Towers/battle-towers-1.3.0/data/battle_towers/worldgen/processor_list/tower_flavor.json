@@ -12,9 +12,7 @@
             "block": "minecraft:cobblestone",
             "probability": 0.2
           },
-          "output_state": {
-            "Name": "minecraft:mossy_cobblestone"
-          }
+          "output_state": "minecraft:mossy_cobblestone"
         },
         {
           "location_predicate": {
@@ -26,9 +24,7 @@
             "predicate_type": "minecraft:block_match",
             "block": "minecraft:stone_slab"
           },
-          "output_state": {
-            "Name": "minecraft:air"
-          }
+          "output_state": "minecraft:air"
         }
       ]
     }

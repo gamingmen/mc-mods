@@ -11,9 +11,7 @@
               "predicate_type": "minecraft:block_match",
               "block": "minecraft:barrier"
             },
-            "output_state": {
-              "Name": "minecraft:air"
-            }
+            "output_state": "minecraft:air"
           }
         ]
       }

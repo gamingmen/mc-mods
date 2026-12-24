@@ -14,16 +14,14 @@
             "name": "minecraft:cobblestone",
             "weight": 3,
             "quality": 2,
-            "functions": [
-              {
-                "function": "minecraft:set_count",
-                "count": {
-                  "type": "minecraft:binomial",
-                  "n": 10,
-                  "p": 64
-                }
+            "modifier": {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:binomial",
+                "n": 10,
+                "p": 64
               }
-            ]
+            }
           },
           {
             "type": "minecraft:loot_table",
@@ -36,15 +34,14 @@
             "value": "minecraft:entities/zombie",
             "weight": 5,
             "quality": 1,
-            "functions": [
-              {
-                "function": "minecraft:set_count",
-                "count": {
-                  "min": 1,
-                  "max": 5
-                }
+            "modifier": {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 5
               }
-            ]
+            }
           }
         ]
       }
