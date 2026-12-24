@@ -9,9 +9,9 @@
             "type": "minecraft:item",
             "weight": 25,
             "name": "minecraft:prismarine_shard",
-            "functions": [
+            "modifier": [
               {
-                "function": "minecraft:set_components",
+                "type": "minecraft:set_components",
                 "components": {
                   "custom_data": {
                     "DetectCursedMobDeath": 1

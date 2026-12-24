@@ -1,13 +1,11 @@
 
 
 
-[
-    {
-      "function": "minecraft:set_name",
-      "entity": "this",
-      "name": {"translate":"End Excalibur","color":"#a66ee6","italic":false}
-      
-    }
-]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"End Excalibur","color":"#a66ee6","italic":false}
+  
+}
 
   

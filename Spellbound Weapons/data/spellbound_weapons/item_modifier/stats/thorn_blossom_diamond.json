@@ -1,13 +1,13 @@
-[
+{"type": "minecraft:sequence", "functions": [
   
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": []
   },
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": [
       {
         "attribute": "minecraft:attack_damage",
@@ -26,4 +26,4 @@
       }
     ]
   }
-]
+]}

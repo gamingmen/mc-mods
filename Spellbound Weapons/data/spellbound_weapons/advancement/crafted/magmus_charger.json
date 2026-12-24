@@ -3,7 +3,7 @@
     "requirement": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "spellbound_weapons:magmus_charger"
+        "recipes": "spellbound_weapons:magmus_charger"
       }
     }
   },

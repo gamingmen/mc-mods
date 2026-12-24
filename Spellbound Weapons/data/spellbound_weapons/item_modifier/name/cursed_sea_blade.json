@@ -8,11 +8,9 @@
 
 
 
-[
-  {
-    "function": "minecraft:set_name",
-    "entity": "this",
-    "name": {"translate":"Cursed Sea Blade","color":"#71ebc6","italic":false}
-    
-  }
-]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"Cursed Sea Blade","color":"#71ebc6","italic":false}
+  
+}

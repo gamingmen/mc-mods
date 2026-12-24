@@ -1,6 +1,6 @@
-[
+{"type": "minecraft:sequence", "functions": [
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": []
   },
  
@@ -8,7 +8,7 @@
 
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": [
       {
         "id": "base_attack_damage",
@@ -25,16 +25,14 @@
         "slot": "mainhand"
       }
     ],
-    "conditions": [
-      {
-        "condition": "minecraft:entity_properties",
-        "entity": "this",
-        "predicate": {}
-      }
-    ]
+    "condition": {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {}
+    }
   },
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": [
       {
         "id": "base_attack_damage",
@@ -51,11 +49,6 @@
         "slot": "mainhand"
       }
     ],
-    "conditions": [
-      {
-        "condition": "minecraft:reference",
-        "name": "spellbound_weapons:holding/weapon/dagger_diamond"
-      }
-    ]
+    "condition": "spellbound_weapons:holding/weapon/dagger_diamond"
   }
-]
+]}

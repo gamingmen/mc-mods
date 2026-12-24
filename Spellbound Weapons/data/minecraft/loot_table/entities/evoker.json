@@ -11,17 +11,12 @@
                 
                 "type": "minecraft:loot_table",
                 "value": "spellbound_weapons:item/evokers_wrath",
-                "conditions": [
-                  
+                "condition": "spellbound_weapons:weapons_achieveable",
+                "modifier": [
                   {
-                    "condition": "minecraft:reference",
-                    "name": "spellbound_weapons:weapons_achieveable"
-                  }
-                ],
-                "functions": [
-                  {
-                    "function": "minecraft:set_damage",
+                    "type": "minecraft:set_damage",
                     "damage": {
+                      "type": "minecraft:uniform",
                       "min": -0.7,
                       "max": -0.2
                     },
@@ -50,9 +45,9 @@
           {
             "type": "minecraft:item",
             "name": "minecraft:emerald",
-            "functions": [
+            "modifier": [
               {
-                "function": "minecraft:set_count",
+                "type": "minecraft:set_count",
                 "count": {
                   "type": "minecraft:uniform",
                   "min": 0,
@@ -61,7 +56,7 @@
                 "add": false
               },
               {
-                "function": "minecraft:enchanted_count_increase",
+                "type": "minecraft:enchanted_count_increase",
                 "enchantment": "minecraft:looting",
                 "count": {
                   "type": "minecraft:uniform",
@@ -72,11 +67,9 @@
             ]
           }
         ],
-        "conditions": [
-          {
-            "condition": "minecraft:killed_by_player"
-          }
-        ]
+        "condition": {
+          "type": "minecraft:killed_by_player"
+        }
       }
     ]
   }

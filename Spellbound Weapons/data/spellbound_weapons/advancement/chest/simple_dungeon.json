@@ -4,11 +4,8 @@
         "trigger": "minecraft:player_generates_container_loot",
         "conditions": {
           "player":
-          [{
-            "condition": "reference",
-            "name":"spellbound_weapons:weapons_achieveable" 
-          }],
-          "loot_table": "minecraft:chests/simple_dungeon"
+          "spellbound_weapons:weapons_achieveable",
+          "loot_tables": "minecraft:chests/simple_dungeon"
         }
       }
     }

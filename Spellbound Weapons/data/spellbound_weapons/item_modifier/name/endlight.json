@@ -3,13 +3,11 @@
 
 
 
-[
-    {
-      "function": "minecraft:set_name",
-      "entity": "this",
-      "name": {"translate":"Endlight Bow","color":"yellow","italic":false}
-      
-    }
-]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"Endlight Bow","color":"yellow","italic":false}
+  
+}
 
   

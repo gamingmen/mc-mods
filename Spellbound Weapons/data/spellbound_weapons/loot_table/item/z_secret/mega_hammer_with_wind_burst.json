@@ -6,9 +6,9 @@
         {
           "type": "minecraft:loot_table",
           "value": "spellbound_weapons:item/mega_hammer",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_enchantments",
+              "type": "minecraft:set_enchantments",
               "add": true,
               "enchantments": {
                 "wind_burst": 3,

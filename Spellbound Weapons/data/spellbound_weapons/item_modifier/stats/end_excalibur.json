@@ -1,24 +1,24 @@
-[
+{"type": "minecraft:sequence", "functions": [
   
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": []
   },
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": []
   },
   
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": []
   },
 
   {
-    "function": "minecraft:set_attributes",
+    "type": "minecraft:set_attributes",
     "modifiers": [
       {
         "id": "base_attack_damage",
@@ -36,4 +36,4 @@
       }
     ]
   }
-]
+]}

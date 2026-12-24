@@ -5,10 +5,7 @@
         "conditions": {
           
           "player":
-          [{
-            "condition": "reference",
-            "name":"spellbound_weapons:weapons_achieveable" 
-          }],
+          "spellbound_weapons:weapons_achieveable",
           "items": [
            
             {
@@ -25,10 +22,7 @@
         "conditions": {
           
           "player":
-          [{
-            "condition": "reference",
-            "name":"spellbound_weapons:weapons_achieveable" 
-          }],
+          "spellbound_weapons:weapons_achieveable",
           "items": [
             {
               "items": [

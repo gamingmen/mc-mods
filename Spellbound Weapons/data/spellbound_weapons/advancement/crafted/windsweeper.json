@@ -3,7 +3,7 @@
     "requirement": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "spellbound_weapons:windsweeper"
+        "recipes": "spellbound_weapons:windsweeper"
       }
     }
   },

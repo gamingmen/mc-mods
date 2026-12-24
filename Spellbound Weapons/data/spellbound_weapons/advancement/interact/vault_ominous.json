@@ -4,13 +4,10 @@
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
         "player":
-        [{
-          "condition": "reference",
-          "name":"spellbound_weapons:weapons_achieveable" 
-        }],
-        "location": [
+        "spellbound_weapons:weapons_achieveable",
+        "location": {"type": "minecraft:all_of", "terms": [
           {
-            "condition": "minecraft:location_check",
+            "type": "minecraft:location_check",
             "predicate": {
               "block": {
                 "blocks": "minecraft:vault",
@@ -22,12 +19,12 @@
             }
           },
           {
-            "condition": "minecraft:match_tool",
+            "type": "minecraft:match_tool",
             "predicate": {
               "items": "minecraft:ominous_trial_key"
             }
           }
-        ]
+        ]}
       }
     }
   },

@@ -3,7 +3,7 @@
     "requirement": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "spellbound_weapons:thorn_blossom_diamond"
+        "recipes": "spellbound_weapons:thorn_blossom_diamond"
       }
     }
   },

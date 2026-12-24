@@ -3,10 +3,6 @@
       "requirement": {
         "trigger": "minecraft:inventory_changed",
         "conditions": {
-          "player": [
-
-           
-          ],
           "items": [
             {
               "items": [
@@ -19,10 +15,6 @@
       "requirement2": {
         "trigger": "minecraft:inventory_changed",
         "conditions": {
-          "player": [
-
-           
-          ],
           "items": [
             {
               "items": [

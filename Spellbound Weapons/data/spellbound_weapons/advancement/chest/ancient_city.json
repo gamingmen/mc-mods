@@ -3,17 +3,11 @@
     "requirement": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "player": [
-          {
-            "condition": "reference",
-            "name": "spellbound_weapons:weapons_achieveable"
-          },
-          {
-            "condition": "reference",
-            "name": "spellbound_weapons:uninstalled_unbound"
-          }
-        ],
-        "loot_table": "minecraft:chests/ancient_city"
+        "player": {"type": "minecraft:all_of", "terms": [
+          "spellbound_weapons:weapons_achieveable",
+          "spellbound_weapons:uninstalled_unbound"
+        ]},
+        "loot_tables": "minecraft:chests/ancient_city"
       }
     }
   }

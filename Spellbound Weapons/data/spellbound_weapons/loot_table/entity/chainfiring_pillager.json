@@ -10,10 +10,11 @@
                 "type": "minecraft:loot_table",
                 "value": "spellbound_weapons:item/chainfiring"
               ,
-                "functions": [
+                "modifier": [
                     {
-                        "function": "minecraft:set_damage",
+                        "type": "minecraft:set_damage",
                         "damage": {
+                          "type": "minecraft:uniform",
                           "min": -0.7,
                           "max": -0.2
                         },

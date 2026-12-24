@@ -1,9 +1,7 @@
 
-[
-  {
-    "function": "minecraft:set_name",
-    "entity": "this",
-    "name": {"translate":"Dagger","color":"#abd9b2","italic":false}
-    
-  }
-]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"Dagger","color":"#abd9b2","italic":false}
+  
+}

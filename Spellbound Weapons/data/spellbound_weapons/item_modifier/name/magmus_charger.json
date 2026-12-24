@@ -1,11 +1,9 @@
 
 
 
-[
-    {
-      "function": "minecraft:set_name",
-      "entity": "this",
-      "name": {"translate":"Magmus Charger","color":"#e34627","italic":false}
-      
-    }
-  ]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"Magmus Charger","color":"#e34627","italic":false}
+  
+}

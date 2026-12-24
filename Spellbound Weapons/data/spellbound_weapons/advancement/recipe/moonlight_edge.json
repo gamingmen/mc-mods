@@ -4,10 +4,7 @@
         "trigger": "minecraft:inventory_changed",
         "conditions": {
           "player":
-          [{
-            "condition": "reference",
-            "name":"spellbound_weapons:weapons_achieveable" 
-          }],
+          "spellbound_weapons:weapons_achieveable",
           "items": [
            
             {
@@ -22,10 +19,7 @@
         "trigger": "minecraft:inventory_changed",
         "conditions": {
           "player":
-          [{
-            "condition": "reference",
-            "name":"spellbound_weapons:weapons_achieveable" 
-          }],
+          "spellbound_weapons:weapons_achieveable",
           "items": [
             {
               "items": [

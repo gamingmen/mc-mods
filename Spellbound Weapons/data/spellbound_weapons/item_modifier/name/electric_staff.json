@@ -1,13 +1,11 @@
 
 
 
-[
-    {
-      "function": "minecraft:set_name",
-      "entity": "this",
-      "name": {"translate":"Electric Staff","color":"#d2ff1c","italic":false}
-      
-    }
-]
+{
+  "type": "minecraft:set_name",
+  "entity": "this",
+  "name": {"translate":"Electric Staff","color":"#d2ff1c","italic":false}
+  
+}
 
   

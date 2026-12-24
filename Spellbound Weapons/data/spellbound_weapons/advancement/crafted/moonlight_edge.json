@@ -3,7 +3,7 @@
     "requirement": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "spellbound_weapons:moonlight_edge"
+        "recipes": "spellbound_weapons:moonlight_edge"
       }
     }
   },
