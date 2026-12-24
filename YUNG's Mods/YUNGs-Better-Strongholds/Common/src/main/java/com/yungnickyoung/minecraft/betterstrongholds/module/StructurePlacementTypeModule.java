@@ -3,7 +3,7 @@ package com.yungnickyoung.minecraft.betterstrongholds.module;
 import com.yungnickyoung.minecraft.betterstrongholds.BetterStrongholdsCommon;
 import com.yungnickyoung.minecraft.betterstrongholds.world.placement.BetterStrongholdsPlacement;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.StructurePlacementType;
 
 @AutoRegister(BetterStrongholdsCommon.MOD_ID)
 public class StructurePlacementTypeModule {

@@ -11,14 +11,14 @@
         {
           "type": "minecraft:item",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "options": "#minecraft:on_random_loot",
               "levels": 30.0
             },
             {
-              "function": "minecraft:set_name",
+              "type": "minecraft:set_name",
               "name": "YUNG's Better Sword",
               "target": "item_name"
             }

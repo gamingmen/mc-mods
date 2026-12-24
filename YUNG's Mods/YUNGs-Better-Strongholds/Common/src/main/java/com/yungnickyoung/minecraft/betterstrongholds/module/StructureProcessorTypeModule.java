@@ -5,7 +5,7 @@ import com.yungnickyoung.minecraft.betterstrongholds.services.Services;
 import com.yungnickyoung.minecraft.betterstrongholds.world.processor.*;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.StructureProcessorType;
 
 @AutoRegister(BetterStrongholdsCommon.MOD_ID)
 public class StructureProcessorTypeModule {

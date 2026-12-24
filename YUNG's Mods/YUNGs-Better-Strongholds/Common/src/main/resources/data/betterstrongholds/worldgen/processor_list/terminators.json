@@ -16,8 +16,8 @@
       "rules": [
         {
           "output_state": {
-            "Name": "minecraft:tnt",
-            "Properties": {
+            "id": "minecraft:tnt",
+            "properties": {
               "unstable": "false"
             }
           },
@@ -30,9 +30,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:mossy_stone_bricks"
-          },
+          "output_state": "minecraft:mossy_stone_bricks",
           "input_predicate": {
             "block": "minecraft:stone_bricks",
             "probability": 0.30,
@@ -43,9 +41,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:cracked_stone_bricks"
-          },
+          "output_state": "minecraft:cracked_stone_bricks",
           "input_predicate": {
             "block": "minecraft:stone_bricks",
             "probability": 0.20,
@@ -56,9 +52,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:infested_stone_bricks"
-          },
+          "output_state": "minecraft:infested_stone_bricks",
           "input_predicate": {
             "block": "minecraft:stone_bricks",
             "probability": 0.05,
@@ -69,9 +63,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:air"
-          },
+          "output_state": "minecraft:air",
           "input_predicate": {
             "block": "minecraft:torch",
             "probability": 0.9,
@@ -82,9 +74,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:air"
-          },
+          "output_state": "minecraft:air",
           "input_predicate": {
             "block": "minecraft:wall_torch",
             "probability": 0.9,
@@ -95,9 +85,7 @@
           }
         },
         {
-          "output_state": {
-            "Name": "minecraft:air"
-          },
+          "output_state": "minecraft:air",
           "input_predicate": {
             "block": "minecraft:lantern",
             "probability": 0.8,
