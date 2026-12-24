@@ -5,6 +5,7 @@
     "minecraft:sunflower_plains",
     "minecraft:swamp",
     "minecraft:meadow",
+    "minecraft:sulfur_caves",
     {
       "id": "terralith:brushland",
       "required": false
