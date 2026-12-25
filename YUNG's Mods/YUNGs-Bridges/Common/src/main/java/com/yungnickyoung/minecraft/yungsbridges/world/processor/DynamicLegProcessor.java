@@ -4,6 +4,7 @@ import com.yungnickyoung.minecraft.yungsapi.api.world.randomize.BlockStateRandom
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
@@ -26,7 +27,7 @@ public class DynamicLegProcessor implements ITemplateFeatureProcessor {
         Holder<Biome> biome = level.getBiome(cornerPos);
 
         // Yellow stained glass for log legs
-        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.YELLOW_STAINED_GLASS))
+        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.STAINED_GLASS.pick(DyeColor.YELLOW)))
             generatePillarDown(level, blockInfo.pos(),
                 () -> getLogBlockWithState(getLogBiomeVariant(biome), blockInfo.state()),
                 () -> getLogBlockWithState(getLogBiomeVariant(biome), blockInfo.state()));
@@ -38,19 +39,19 @@ public class DynamicLegProcessor implements ITemplateFeatureProcessor {
                 () -> getFenceBlockWithState(getFenceBiomeVariant(biome), blockInfo.state()));
 
         // Pink stained glass for stone bricks legs
-        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.PINK_STAINED_GLASS))
+        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.STAINED_GLASS.pick(DyeColor.PINK)))
             generatePillarDown(level, blockInfo.pos(), () -> stoneBrickSelector.get(randomSource), () -> stoneBrickSelector.get(randomSource));
 
         // Blue stained glass for polished andesite legs
-        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.LIGHT_BLUE_STAINED_GLASS))
+        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.STAINED_GLASS.pick(DyeColor.LIGHT_BLUE)))
             generatePillarDown(level, blockInfo.pos(), Blocks.POLISHED_ANDESITE::defaultBlockState, Blocks.POLISHED_ANDESITE::defaultBlockState);
 
         // Magenta stained glass for cobblestone legs
-        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.MAGENTA_STAINED_GLASS))
+        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.STAINED_GLASS.pick(DyeColor.MAGENTA)))
             generatePillarDown(level, blockInfo.pos(), () -> cobblestoneSelector.get(randomSource), () -> cobblestoneSelector.get(randomSource));
 
         // Gray stained glass for polished andesite replacement w/ stone bricks legs
-        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.GRAY_STAINED_GLASS))
+        for (StructureTemplate.StructureBlockInfo blockInfo : template.filterBlocks(cornerPos, placementSettings, Blocks.STAINED_GLASS.pick(DyeColor.GRAY)))
             generatePillarDown(level, blockInfo.pos(), Blocks.POLISHED_ANDESITE::defaultBlockState, () -> stoneBrickSelector.get(randomSource));
 
         // Prismarine walls for cobblestone wall legs

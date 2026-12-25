@@ -10,7 +10,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SuppressLogMixin {
     @Inject(method = "logAndPauseIfInIde(Ljava/lang/String;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private static void yungsbridges_supressLog(String string, CallbackInfo ci) {
-        if (string.startsWith("Detected setBlock in a far chunk") && string.contains("yungsbridges:bridge_list")) {
+        // Long bridges check (and may build into) chunks beyond the neighboring ones. As of 26.3 the check alone is also logged.
+        if ((string.startsWith("Detected setBlock in a far chunk") || string.startsWith("Detected unsafe terrain read during worldgen"))
+                && string.contains("yungsbridges:bridge_list")) {
             ci.cancel();
         }
     }

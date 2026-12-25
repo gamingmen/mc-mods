@@ -4,16 +4,14 @@ import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.yungnickyoung.minecraft.yungsbridges.module.PlacementModifierTypeModule;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
 /**
  * Determines valid placement for bridges.
@@ -21,7 +19,7 @@ import java.util.stream.Stream;
  * as well as a certain distance of water only between the two ends.
  */
 
-public class BridgePlacement extends PlacementModifier {
+public class BridgePlacement implements PlacementModifier {
     public static final MapCodec<BridgePlacement> CODEC = RecordCodecBuilder.mapCodec((codec) ->
         codec.group(
             Codec.INT.fieldOf("length").forGetter((bridgePlacement) -> bridgePlacement.length),
@@ -69,7 +67,7 @@ public class BridgePlacement extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos) {
+    public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> output) {
         // Mutable that is always at sea level
         BlockPos.MutableBlockPos seaLevelMutable = blockPos.mutable();
         int seaLevel = placementContext.getLevel().getSeaLevel() - 1;
@@ -190,18 +188,17 @@ public class BridgePlacement extends PlacementModifier {
 //                    else
 //                        placementContext.getLevel().setBlock(new BlockPos(startingPos.getX() + 1, seaLevel + 10, startingPos.getZ() + width / 2 + widthOffset), Blocks.GOLD_BLOCK.defaultBlockState(), 2);
 
-                    return isZAxis
-                        ? Stream.of(new BlockPos(startingPos.getX() - width / 2 - widthOffset, seaLevel, startingPos.getZ() + 1))
-                        : Stream.of(new BlockPos(startingPos.getX() + 1, seaLevel, startingPos.getZ() + width / 2 + widthOffset));
+                    output.accept(isZAxis
+                        ? new BlockPos(startingPos.getX() - width / 2 - widthOffset, seaLevel, startingPos.getZ() + 1)
+                        : new BlockPos(startingPos.getX() + 1, seaLevel, startingPos.getZ() + width / 2 + widthOffset));
+                    return;
                 }
             }
         }
-
-        return Stream.empty();
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return PlacementModifierTypeModule.BRIDGE_PLACEMENT;
+    public MapCodec<BridgePlacement> codec() {
+        return CODEC;
     }
 }
