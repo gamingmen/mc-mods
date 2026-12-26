@@ -5,7 +5,6 @@ on:
     branches: ["**"]
     paths-ignore:
       - "**/*.md"
-      - "Fabric 26.3 jars/**"
   workflow_dispatch:
 
 # A newer push replaces a running build, except on main, where each build is released.

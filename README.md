@@ -24,9 +24,12 @@ All credit for the mods goes to their authors. If an official version exists for
 | [YUNG's Better Strongholds](https://modrinth.com/mod/yungs-better-strongholds) | YUNGNICKYOUNG, Acarii | 6.1.1 | LGPL-3.0-only |
 | [YUNG's Bridges](https://modrinth.com/mod/yungs-bridges) | YUNGNICKYOUNG | 6.1.0 | LGPL-3.0-only |
 
+## Download
+
+The ready-to-use jars are on the [releases page](https://github.com/gamingmen/mc-mods/releases/latest). They are not stored in the repository. The server also needs Fabric API and Cloth Config.
+
 ## What is in this repository
 
-- `Fabric 26.3 jars/`: the AI-ported mods, ready to use. The server also needs Fabric API and Cloth Config.
 - The mod folders: the ported source of each mod. Jars and zips in these folders are the original, unmodified downloads.
 - `ci/`: scripts that build all ten mods and test that they load on a Fabric 26.3 server.
 
