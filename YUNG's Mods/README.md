@@ -1,5 +1,12 @@
 # YUNG's mods monorepo
 
+> [!WARNING]
+> **This is an unofficial AI port, not the official YUNG's mods repository.** An AI, Claude, updated the six mods here to Minecraft 26.3. YUNGNICKYOUNG and the YUNG team did not make or endorse these versions. The official source is [YUNG-GANG/YUNGs-Mods](https://github.com/YUNG-GANG/YUNGs-Mods).
+>
+> Please do not report problems with these versions to them, and do not use the release script below to publish these ports as the official mods. Each mod is still licensed under the LGPL v3: see the `LICENSE` and `NOTICE.txt` in its folder.
+
+The rest of this file is the original README.
+
 YUNG's mods are all in subprojects here.
 
 ## Setup

@@ -31,6 +31,9 @@ tasks.withType(Jar).configureEach {
     from(rootProject.file('LICENSE')) {
         rename { "${it}_${project.mod_name}" }
     }
+    from(rootProject.file('NOTICE.txt')) {
+        rename { "NOTICE_${project.mod_name}.txt" }
+    }
 }
 
 jar {

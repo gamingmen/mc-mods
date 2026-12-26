@@ -1,0 +1,27 @@
+UNOFFICIAL AI PORT - NOT AN OFFICIAL RELEASE
+
+This is a modified version of Battle Towers.
+It was ported to Minecraft 26.3 (Fabric) in December 2026 by an AI, Claude
+(made by Anthropic). It was not made or endorsed by the original author.
+
+Original mod:     Battle Towers 1.3.0
+Original author:  n643064
+Official page:    https://modrinth.com/datapack/battle-towers
+Original license: GPL-2.0-or-later
+
+What was changed
+Loot tables, a predicate, processor lists and the pack and mod metadata were
+converted to the 26.3 format.
+
+License
+This version stays under the same license as the original: the GNU General
+Public License, version 2 or (at your option) any later version. The full
+text is in the LICENSE file next to this notice. The source of the original
+is at https://github.com/n643064/BattleTowers.
+
+Credit and support
+All credit for the original mod goes to n643064.
+Please do not report problems with this version to the original author:
+they did not make it. For the official mod, use the official page above.
+
+This version is provided as is, without warranty of any kind.

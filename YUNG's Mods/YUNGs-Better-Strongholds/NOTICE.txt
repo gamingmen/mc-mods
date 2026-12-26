@@ -1,0 +1,27 @@
+UNOFFICIAL AI PORT - NOT AN OFFICIAL RELEASE
+
+This is a modified version of YUNG's Better Strongholds.
+It was ported to Minecraft 26.3 (Fabric) in December 2026 by an AI, Claude
+(made by Anthropic). It was not made or endorsed by the original author.
+
+Original mod:     YUNG's Better Strongholds 6.1.1 (for Minecraft 26.1)
+Original author:  YUNGNICKYOUNG and Acarii
+Official page:    https://modrinth.com/mod/yungs-better-strongholds
+Original license: LGPL-3.0-only
+
+What was changed
+Java code and data files were updated for the 26.3 version of the game.
+
+License
+This version stays under the same license as the original: the GNU Lesser
+General Public License, version 3. The full text is in the LICENSE file next
+to this notice, or in LICENSE_YungsBetterStrongholds inside the jar.
+The source of the original is at
+https://github.com/YUNG-GANG/YUNGs-Mods (commit fa2cd2c).
+
+Credit and support
+All credit for the original mod goes to YUNGNICKYOUNG and Acarii.
+Please do not report problems with this version to the original author:
+they did not make it. For the official mod, use the official page above.
+
+This version is provided as is, without warranty of any kind.

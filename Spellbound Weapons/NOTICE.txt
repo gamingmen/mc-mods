@@ -1,0 +1,30 @@
+UNOFFICIAL AI PORT - NOT AN OFFICIAL RELEASE
+
+This is a modified version of Spellbound Weapons.
+It was ported to Minecraft 26.3 (Fabric) in December 2026 by an AI, Claude
+(made by Anthropic). It was not made or endorsed by the original author.
+
+Original mod:     Spellbound Weapons 4.1.6b
+Original author:  limesplatus
+Official page:    https://modrinth.com/datapack/spellbound-weapons
+Original license: Custom license by the author
+
+What was changed
+The data pack files and the pack and mod metadata were converted to the 26.3
+format.
+
+License
+The original mod has a custom license, and the port does not change it. This
+notice does not grant you any extra rights. The author's license page is
+https://github.com/SpluoSplatus/Spellbound-Weapons/wiki/License
+which links to the license for all of the author's mods:
+https://github.com/SpluoSplatus/Vanilla-Refresh/wiki/License
+Among other terms, it does not allow public reuploads. Do not redistribute
+this version without permission from the original author.
+
+Credit and support
+All credit for the original mod goes to limesplatus.
+Please do not report problems with this version to the original author:
+they did not make it. For the official mod, use the official page above.
+
+This version is provided as is, without warranty of any kind.
